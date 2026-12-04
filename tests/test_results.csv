@@ -1,0 +1,9 @@
+test_id,test_name,expected_result,actual_result,status,executed_at
+Test 1,Create records and verify in primary storage,5 records stored and retrieved from disaster-primary,5 records retrieved from disaster-primary,PASS,2026-12-04T11:37:24.786191+00:00
+Test 2,Create backup and verify all records in backup,1 backup (SUCCESS) containing 5 records in disaster-backup,Backup BKP-001 (SUCCESS) with 5 records,PASS,2026-12-04T11:37:24.788310+00:00
+Test 3,Create additional records after backup,7 total records in primary storage before failure,7 total records in primary storage,PASS,2026-12-04T11:37:24.790913+00:00
+Test 4,Simulate primary storage failure and verify FAILED status,"primary_status=FAILED, primary reads/writes blocked (HTTP 503)","primary_status=FAILED, write_http=503",PASS,2026-12-04T11:37:24.793987+00:00
+Test 5,Restore from backup and verify recovered records,Primary RESTORED with 5 recovered records and measured RTO > 0s,"Status=RESTORED, recovered=5, RTO=0.0018s",PASS,2026-12-04T11:37:24.797789+00:00
+Test 6,Verify post-backup records reported as missing,"missing_records_count=2 (Unbacked_Transaction_06, Unbacked_Telemetry_07)","missing_records_count=2 (Unbacked_Transaction_06, Unbacked_Telemetry_07)",PASS,2026-12-04T11:37:24.797796+00:00
+Test 7,Attempt restoration when no backup exists,HTTP 404 with clear 'No backup exists' error message,HTTP 404: Restore failed: No backup exists in backup storage (disaster-backup).,PASS,2026-12-04T11:37:24.803986+00:00
+Test 8,"Error handling (invalid input, duplicate ID, backup failure)","HTTP 400 invalid input, HTTP 409 duplicate ID, HTTP 500 backup failure","HTTP 400, HTTP 409, HTTP 500",PASS,2026-12-04T11:37:24.811280+00:00
